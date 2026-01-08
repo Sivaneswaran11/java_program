@@ -1,0 +1,384 @@
+1.Find the largest and smallest element in an array.
+
+import java.util.Scanner;
+
+class LargestSmallestInArray {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+
+        System.out.println("Enter the number of elements:");
+        int n = scan.nextInt();
+
+        int[] arr = new int[n];
+        System.out.println("Enter the elements:");
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = scan.nextInt();
+        }
+
+        int largest = arr[0];
+        int smallest = arr[0];
+
+        for (int i = 1; i < n; i++) {
+            if (arr[i] > largest) {
+                largest = arr[i];
+            }
+            if (arr[i] < smallest) {
+                smallest = arr[i];
+            }
+        }
+
+        System.out.println("Largest element: " + largest);
+        System.out.println("Smallest element: " + smallest);
+    }
+}
+
+Line-by-line Explanation:
+
+import java.util.Scanner;
+Import Scanner for input.
+
+class LargestSmallestInArray {
+Declaring class.
+
+public static void main(String[] args) {
+Main method starts.
+
+Scanner scan = new Scanner(System.in);
+Creating Scanner object.
+
+System.out.println("Enter the number of elements:");
+Prompting user to enter size of array.
+
+int n = scan.nextInt();
+Reading size of array.
+
+int[] arr = new int[n];
+Declaring integer array of size n.
+
+System.out.println("Enter the elements:");
+Prompting to enter array elements.
+
+Loop to read array elements:
+for (int i = 0; i < n; i++) {
+    arr[i] = scan.nextInt();
+}
+Initialising largest and smallest as first element of array:
+   int largest = arr[0];
+   int smallest = arr[0];
+Loop through the array from index 1 to end:
+
+  If current element is greater than largest, update largest.
+
+  If current element is smaller than smallest, update smallest.
+
+Finally, print largest and smallest elements.
+
+output:
+
+Enter the number of elements:
+5
+Enter the elements:
+4 9 1 7 3
+Largest element: 9
+Smallest element: 1
+
+2.Find second largest element in an array.
+
+import java.util.Scanner;
+
+class SecondLargestInArray {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+
+        System.out.println("Enter the number of elements:");
+        int n = scan.nextInt();
+
+        int[] arr = new int[n];
+        System.out.println("Enter the elements:");
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = scan.nextInt();
+        }
+
+        int largest = Integer.MIN_VALUE;
+        int secondLargest = Integer.MIN_VALUE;
+
+        for (int i = 0; i < n; i++) {
+            if (arr[i] > largest) {
+                secondLargest = largest;
+                largest = arr[i];
+            } else if (arr[i] > secondLargest && arr[i] != largest) {
+                secondLargest = arr[i];
+            }
+        }
+
+        if (secondLargest == Integer.MIN_VALUE) {
+            System.out.println("There is no second largest element.");
+        } else {
+            System.out.println("Second largest element: " + secondLargest);
+        }
+    }
+}
+
+Line-by-line Explanation
+import java.util.Scanner;
+Import Scanner for input.
+
+class SecondLargestInArray {
+Declaring class.
+
+public static void main(String[] args) {
+Main method starts.
+
+Scanner scan = new Scanner(System.in);
+Creating Scanner object.
+
+System.out.println("Enter the number of elements:");
+Prompting user to enter array size.
+
+int n = scan.nextInt();
+Reading array size.
+
+Declaring integer array of size n:
+int[] arr = new int[n];
+
+Reading array elements:
+System.out.println("Enter the elements:");
+for (int i = 0; i < n; i++) {
+    arr[i] = scan.nextInt();
+}
+
+Initialising largest and secondLargest to minimum integer value:
+  int largest = Integer.MIN_VALUE;
+  int secondLargest = Integer.MIN_VALUE;
+
+Loop through the array:
+   If current element is greater than largest, update secondLargest as previous largest, and largest as current element.
+   Else if current element is greater than secondLargest and not equal to largest, update secondLargest.
+
+After loop, check if secondLargest is still Integer.MIN_VALUE (no second largest exists), print appropriate message.
+
+output:
+
+Enter the number of elements:
+5
+Enter the elements:
+12 45 7 22 45
+Second largest element: 45
+
+3. Remove duplicates from an array
+
+import java.util.Scanner; // 1
+// Importing Scanner for input
+
+class RemoveDuplicates { // 2
+// Declaring class
+
+    public static void main(String[] args) { // 3
+    // Main method starts
+
+        Scanner scan = new Scanner(System.in); // 4
+        // Creating Scanner object for input
+
+        System.out.println("Enter number of elements:"); // 5
+        // Prompting user to enter array size
+
+        int n = scan.nextInt(); // 6
+        // Reading array size
+
+        int[] arr = new int[n]; // 7
+        // Declaring array
+
+        System.out.println("Enter elements:"); // 8
+        // Prompting to enter elements
+
+        for (int i = 0; i < n; i++) { // 9
+            arr[i] = scan.nextInt(); // 10
+            // Reading each element
+        }
+
+        System.out.print("Array after removing duplicates: "); // 11
+        // Output prompt
+
+        for (int i = 0; i < n; i++) { // 12
+            boolean isDuplicate = false; // 13
+            // Initially assume no duplicate
+
+            for (int j = 0; j < i; j++) { // 14
+            // Check previous elements
+
+                if (arr[i] == arr[j]) { // 15
+                // If duplicate found
+
+                    isDuplicate = true; // 16
+                    break; // 17
+                    // Stop checking further
+                }
+            }
+
+            if (!isDuplicate) { // 18
+            // If not duplicate, print
+
+                System.out.print(arr[i] + " "); // 19
+            }
+        }
+    }
+}
+📌 Sample Output
+
+Enter number of elements:
+6
+Enter elements:
+2 4 2 6 4 8
+Array after removing duplicates: 2 4 6 8 
+
+4. Sort an array without using inbuilt sort function (Bubble Sort)
+
+import java.util.Scanner; // 1
+// Importing Scanner for input
+
+class SortArray { // 2
+// Declaring class
+
+    public static void main(String[] args) { // 3
+    // Main method
+
+        Scanner scan = new Scanner(System.in); // 4
+        // Creating Scanner object
+
+        System.out.println("Enter number of elements:"); // 5
+        // Prompting user
+
+        int n = scan.nextInt(); // 6
+        // Reading array size
+
+        int[] arr = new int[n]; // 7
+        // Declaring array
+
+        System.out.println("Enter elements:"); // 8
+        // Prompting for elements
+
+        for (int i = 0; i < n; i++) { // 9
+            arr[i] = scan.nextInt(); // 10
+            // Reading each element
+        }
+
+        // Bubble Sort
+        for (int i = 0; i < n - 1; i++) { // 11
+        // Outer loop for passes
+
+            for (int j = 0; j < n - 1 - i; j++) { // 12
+            // Inner loop for comparison
+
+                if (arr[j] > arr[j + 1]) { // 13
+                // If elements are out of order
+
+                    int temp = arr[j]; // 14
+                    arr[j] = arr[j + 1]; // 15
+                    arr[j + 1] = temp; // 16
+                    // Swap them
+                }
+            }
+        }
+
+        System.out.print("Sorted array: "); // 17
+        // Output prompt
+
+        for (int i = 0; i < n; i++) { // 18
+            System.out.print(arr[i] + " "); // 19
+            // Print sorted elements
+        }
+    }
+}
+📌 Sample Output
+
+Enter number of elements:
+5
+Enter elements:
+8 3 1 6 2
+Sorted array: 1 2 3 6 8 
+
+
+5. Merge two sorted arrays
+
+import java.util.Scanner; // 1
+// Importing Scanner for input
+
+class MergeSortedArrays { // 2
+// Declaring class
+
+    public static void main(String[] args) { // 3
+    // Main method
+
+        Scanner scan = new Scanner(System.in); // 4
+        // Creating Scanner object
+
+        System.out.println("Enter size of first array:"); // 5
+        int n1 = scan.nextInt(); // 6
+        // Reading first array size
+
+        int[] arr1 = new int[n1]; // 7
+        System.out.println("Enter first sorted array elements:"); // 8
+
+        for (int i = 0; i < n1; i++) { // 9
+            arr1[i] = scan.nextInt(); // 10
+            // Reading first array elements
+        }
+
+        System.out.println("Enter size of second array:"); // 11
+        int n2 = scan.nextInt(); // 12
+        // Reading second array size
+
+        int[] arr2 = new int[n2]; // 13
+        System.out.println("Enter second sorted array elements:"); // 14
+
+        for (int i = 0; i < n2; i++) { // 15
+            arr2[i] = scan.nextInt(); // 16
+            // Reading second array elements
+        }
+
+        int[] merged = new int[n1 + n2]; // 17
+        // Declaring merged array
+
+        int i = 0, j = 0, k = 0; // 18
+        // Index variables
+
+        // Merge process
+        while (i < n1 && j < n2) { // 19
+            if (arr1[i] < arr2[j]) { // 20
+                merged[k++] = arr1[i++]; // 21
+            } else {
+                merged[k++] = arr2[j++]; // 22
+            }
+        }
+
+        while (i < n1) { // 23
+            merged[k++] = arr1[i++]; // 24
+        }
+
+        while (j < n2) { // 25
+            merged[k++] = arr2[j++]; // 26
+        }
+
+        System.out.print("Merged sorted array: "); // 27
+        for (int x = 0; x < merged.length; x++) { // 28
+            System.out.print(merged[x] + " "); // 29
+        }
+    }
+}
+📌 Sample Output
+
+Copy code
+Enter size of first array:
+3
+Enter first sorted array elements:
+1 4 7
+Enter size of second array:
+4
+Enter second sorted array elements:
+2 3 5 8
+Merged sorted array: 1 2 3 4 5 7 8 
+
+
+

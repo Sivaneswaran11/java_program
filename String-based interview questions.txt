@@ -1,0 +1,419 @@
+1.Reverse a string without using inbuilt reverse function.
+
+import java.util.Scanner;
+
+class ReverseString {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+        System.out.println("Enter the string:");
+        String str = scan.nextLine();
+
+        String reversed = "";
+        for (int i = str.length() - 1; i >= 0; i--) {
+            reversed = reversed + str.charAt(i);
+        }
+
+        System.out.println("Reversed string is: " + reversed);
+    }
+}
+
+Line-by-line Explanation:
+
+1.import java.util.Scanner;
+Importing Scanner class for input.
+
+2.class ReverseString {
+Declaring the class.
+
+3.public static void main(String[] args) {
+Main method starts.
+
+4.Scanner scan = new Scanner(System.in);
+Creating Scanner object.
+
+5.System.out.println("Enter the string:");
+Prompting user for input.
+
+6.String str = scan.nextLine();
+Reading input string.
+
+7.String reversed = "";
+Initialising empty string to store reversed result.
+
+8.for (int i = str.length() - 1; i >= 0; i--) {
+Looping from last character to first character.
+
+9.reversed = reversed + str.charAt(i);
+Appending each character to reversed.
+
+10.System.out.println("Reversed string is: " + reversed);
+Printing the reversed string.
+
+Output:
+
+Enter the string:
+hello
+Reversed string is: olleh
+
+2.Check if a string is palindrome.
+
+import java.util.Scanner;
+
+class PalindromeCheck {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+        System.out.println("Enter the string:");
+        String str = scan.nextLine();
+
+        boolean isPalindrome = true;
+        int n = str.length();
+
+        for (int i = 0; i < n / 2; i++) {
+            if (str.charAt(i) != str.charAt(n - 1 - i)) {
+                isPalindrome = false;
+                break;
+            }
+        }
+
+        if (isPalindrome) {
+            System.out.println(str + " is a palindrome.");
+        } else {
+            System.out.println(str + " is not a palindrome.");
+        }
+    }
+}
+
+Line-by-line Explanation:
+
+1.import java.util.Scanner;
+Importing Scanner for input.
+
+2.class PalindromeCheck {
+Declaring class.
+
+3.public static void main(String[] args) {
+Main method.
+
+4.Scanner scan = new Scanner(System.in);
+Creating Scanner object.
+
+5.System.out.println("Enter the string:");
+Prompt for input.
+
+6.String str = scan.nextLine();
+Reading the string.
+
+7.boolean isPalindrome = true;
+Flag to track palindrome status.
+
+8.int n = str.length();
+Storing string length.
+
+9.for (int i = 0; i < n / 2; i++) {
+Loop from start to half of string.
+
+10.if (str.charAt(i) != str.charAt(n - 1 - i)) {
+Compare ith character from start and end.
+
+11.isPalindrome = false; break;
+If not equal, set flag to false and exit loop.
+
+12.if (isPalindrome)
+Check flag to print result.
+
+Output:
+
+Enter the string:
+madam
+madam is a palindrome.
+
+Enter the string:
+hello
+hello is not a palindrome.
+
+3.Find the first non-repeated character in a string.
+
+import java.util.HashMap;
+import java.util.Scanner;
+
+class FirstNonRepeatedChar {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+        System.out.println("Enter the string:");
+        String str = scan.nextLine();
+
+        HashMap<Character, Integer> freq = new HashMap<>();
+
+        // Count frequency of each character
+        for (int i = 0; i < str.length(); i++) {
+            char c = str.charAt(i);
+            freq.put(c, freq.getOrDefault(c, 0) + 1);
+        }
+
+        // Find first non-repeated character
+        boolean found = false;
+        for (int i = 0; i < str.length(); i++) {
+            char c = str.charAt(i);
+            if (freq.get(c) == 1) {
+                System.out.println("First non-repeated character is: " + c);
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No non-repeated character found.");
+        }
+    }
+}
+
+Line-by-line Explanation:
+
+1.import java.util.HashMap;
+Importing HashMap for frequency count.
+
+2.import java.util.Scanner;
+Importing Scanner for input.
+
+3.class FirstNonRepeatedChar {
+Declaring class.
+
+4.public static void main(String[] args) {
+Main method.
+
+5.Scanner scan = new Scanner(System.in);
+Creating Scanner object.
+
+6.System.out.println("Enter the string:");
+Prompt for input.
+
+7.String str = scan.nextLine();
+Reading input string.
+
+8.HashMap<Character, Integer> freq = new HashMap<>();
+Creating HashMap to store character frequencies.
+
+9.First loop: for (int i = 0; i < str.length(); i++)
+Loop through each character.
+
+10.freq.put(c, freq.getOrDefault(c, 0) + 1);
+Update frequency count using getOrDefault.
+
+11.Second loop: check for frequency 1 character.
+Print and break when found.
+
+12.If none found, print No non-repeated character found.
+
+Output:
+
+Enter the string:
+swiss
+First non-repeated character is: w
+
+4.Count vowels and consonants in a string.
+
+
+import java.util.Scanner;
+
+class CountVowelsConsonants {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+        System.out.println("Enter the string:");
+        String str = scan.nextLine();
+
+        int vowelCount = 0, consonantCount = 0;
+
+        str = str.toLowerCase(); // Convert to lowercase
+
+        for (int i = 0; i < str.length(); i++) {
+            char c = str.charAt(i);
+
+            if (c >= 'a' && c <= 'z') { // Check if it's a letter
+                if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {
+                    vowelCount++;
+                } else {
+                    consonantCount++;
+                }
+            }
+        }
+
+        System.out.println("Number of vowels: " + vowelCount);
+        System.out.println("Number of consonants: " + consonantCount);
+    }
+}
+
+Explanation (Step-by-step):
+
+1.Import Scanner for user input.
+
+2.Read the string input.
+
+3.Convert string to lowercase to handle both uppercase and lowercase letters uniformly.
+
+4.Loop through each character:
+
+ Check if it's a letter (a to z).
+
+ If it is a vowel (a, e, i, o, u), increment vowelCount.
+
+ Else, increment consonantCount.
+
+6.Print vowel and consonant counts.
+
+output:
+
+Enter the string:
+Java Programming
+Number of vowels: 5
+Number of consonants: 9
+
+5.Remove all white spaces from a string without using replace().
+
+
+import java.util.Scanner;
+
+class RemoveWhiteSpaces {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+        System.out.println("Enter the string:");
+        String str = scan.nextLine();
+
+        String noSpace = "";
+
+        for (int i = 0; i < str.length(); i++) {
+            char c = str.charAt(i);
+            if (c != ' ') {
+                noSpace = noSpace + c;
+            }
+        }
+
+        System.out.println("String without spaces: " + noSpace);
+    }
+}
+
+line by line explination:
+
+import java.util.Scanner; // 1
+// Importing Scanner class to read user input
+
+class RemoveWhiteSpaces { // 2
+// Declaring the class named RemoveWhiteSpaces
+
+    public static void main(String[] args) { // 3
+    // Main method starts
+
+        Scanner scan = new Scanner(System.in); // 4
+        // Creating Scanner object to read input from user
+
+        System.out.println("Enter the string:"); // 5
+        // Prompting user to enter a string
+
+        String str = scan.nextLine(); // 6
+        // Reading the entire input line as a string
+
+        String noSpace = ""; // 7
+        // Initialising an empty string to store result without spaces
+
+        for (int i = 0; i < str.length(); i++) { // 8
+        // Looping through each character of the input string
+
+            char c = str.charAt(i); // 9
+            // Getting the character at index i
+
+            if (c != ' ') { // 10
+            // Checking if the character is not a space
+
+                noSpace = noSpace + c; // 11
+                // Adding the character to noSpace string if it's not a space
+            }
+        }
+
+        System.out.println("String without spaces: " + noSpace); // 12
+        // Printing the final string after removing all spaces
+    }
+}
+
+output:
+
+Enter the string:
+Java is simple
+String without spaces: Javaissimple
+
+6.Convert a string to uppercase without using toUpperCase().
+
+import java.util.Scanner;
+
+class StringToUppercase {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+        System.out.println("Enter the string:");
+        String str = scan.nextLine();
+
+        String upper = "";
+
+        for (int i = 0; i < str.length(); i++) {
+            char c = str.charAt(i);
+
+            if (c >= 'a' && c <= 'z') {
+                // Convert lowercase to uppercase by subtracting 32 from ASCII
+                c = (char)(c - 32);
+            }
+
+            upper = upper + c;
+        }
+
+        System.out.println("Uppercase string: " + upper);
+    }
+}
+
+ Line-by-line Explanation
+import java.util.Scanner;
+Importing Scanner class for input.
+
+class StringToUppercase {
+Declaring class.
+
+public static void main(String[] args) {
+Main method starts.
+
+Scanner scan = new Scanner(System.in);
+Creating Scanner object for input.
+
+System.out.println("Enter the string:");
+Prompting user to enter a string.
+
+String str = scan.nextLine();
+Reading input string.
+
+String upper = "";
+Initialising empty string to store uppercase result.
+
+for (int i = 0; i < str.length(); i++) {
+Looping through each character in the string.
+
+char c = str.charAt(i);
+Getting character at position i.
+
+if (c >= 'a' && c <= 'z') {
+Checking if character is lowercase.
+
+c = (char)(c - 32);
+Converting lowercase to uppercase using ASCII value difference.
+(In ASCII, 'A' is 65, 'a' is 97, so difference is 32)
+
+upper = upper + c;
+Adding converted character to upper string.
+
+System.out.println("Uppercase string: " + upper);
+Printing the final uppercase string.
+
+output:
+
+Enter the string:
+hello Java
+Uppercase string: HELLO JAVA
+
+
+
+
+
